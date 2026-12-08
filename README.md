@@ -2,6 +2,10 @@
 
 An academic dashboard for exploring 2025 public safety indicators for the state of Rio de Janeiro. It combines a React web application, a FastAPI service, and a five-page Power BI project. The reference dataset comes from the original A3 academic project.
 
+## Project Background
+
+RJ Crime Analytics was originally developed as an academic project for a university assessment. It was later expanded into a full-stack data analytics platform, incorporating interactive dashboards, REST API development, automated ETL, relational database modeling, Docker, continuous integration, and Power BI reports. The expanded project became part of a professional portfolio.
+
 ## Features
 
 - Filter by year, indicator, and Integrated Public Safety Region (RISP). Compare monthly trends, regional counts, and detailed values.
