@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "00000000000000000002",
+  "displayName": "Análise Geográfica",
+  "width": 1440,
+  "height": 900,
+  "displayOption": "FitToPage",
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#081522'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "d8fa2db584534ce02215",
+      "target": "25e17f78f707d84945c7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d8fa2db584534ce02215",
+      "target": "571f4afd9892a6ed42ee",
+      "type": "DataFilter"
+    },
+    {
+      "source": "25e17f78f707d84945c7",
+      "target": "d8fa2db584534ce02215",
+      "type": "DataFilter"
+    },
+    {
+      "source": "25e17f78f707d84945c7",
+      "target": "571f4afd9892a6ed42ee",
+      "type": "DataFilter"
+    }
+  ]
+}

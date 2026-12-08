@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "00000000000000000004",
+  "displayName": "Tipos de Ocorrência",
+  "width": 1440,
+  "height": 900,
+  "displayOption": "FitToPage",
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#081522'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "5ecb48c76fcca3540716",
+      "target": "a06c1460f887d12f5900",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a06c1460f887d12f5900",
+      "target": "5ecb48c76fcca3540716",
+      "type": "NoFilter"
+    }
+  ]
+}

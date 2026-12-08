@@ -1,0 +1,45 @@
+{
+  "linhasOriginais": {
+    "SEG_REGIAO": 4,
+    "SEG_MUNICIPIO": 92,
+    "SEG_RISP": 7,
+    "SEG_AISP": 40,
+    "SEG_CISP": 137,
+    "SEG_CISP_MUNICIPIO": 147,
+    "SEG_PERIODO": 12,
+    "SEG_CATEGORIA_OCORRENCIA": 8,
+    "SEG_TIPO_OCORRENCIA": 51,
+    "SEG_REGISTRO_MENSAL": 1644,
+    "SEG_OCORRENCIA_MENSAL": 83844
+  },
+  "linhasModelo": {
+    "Periodo": 12,
+    "RISP": 7,
+    "Indicador": 52,
+    "Contagens": 4368
+  },
+  "boletins": 965208,
+  "sha256Carga": "d7ebbcf7406ba079d3308826289bb4de7a3947ff107f2b06b0a5010b9641f011",
+  "paginas": [
+    {
+      "pagina": "Visão Geral",
+      "visuais": 14
+    },
+    {
+      "pagina": "Análise Geográfica",
+      "visuais": 11
+    },
+    {
+      "pagina": "Análise Temporal",
+      "visuais": 12
+    },
+    {
+      "pagina": "Tipos de Ocorrência",
+      "visuais": 11
+    },
+    {
+      "pagina": "Exploração de Dados",
+      "visuais": 8
+    }
+  ]
+}

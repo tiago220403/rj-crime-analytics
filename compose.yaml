@@ -1,0 +1,56 @@
+services:
+  db:
+    build: ./database
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configure .env}
+      MYSQL_DATABASE: seg_dashboard
+      MYSQL_READ_PASSWORD: ${MYSQL_READ_PASSWORD:?Configure .env}
+      MYSQL_USER: ${MYSQL_USER:-analytics}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Configure .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/02_reader.sh:/docker-entrypoint-initdb.d/02_reader.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'mysql -h 127.0.0.1 -u"$$MYSQL_USER" -p"$$MYSQL_PASSWORD" -e "SELECT 1 FROM seg_dashboard.SEG_PERIODO LIMIT 1" >/dev/null 2>&1']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  etl:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment: &db_env
+      DB_HOST: db
+      DB_USER: ${MYSQL_USER:-analytics}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Configure .env}
+      DB_NAME: seg_dashboard
+    command: [python, -m, etl.load]
+    volumes:
+      - type: bind
+        source: ./datasets/PLANILHA EXPLICADA.xlsx
+        target: /app/datasets/PLANILHA EXPLICADA.xlsx
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      <<: *db_env
+      DB_USER: analytics_reader
+      DB_PASSWORD: ${MYSQL_READ_PASSWORD:?Configure .env}
+    ports: ['127.0.0.1:8000:8000']
+    depends_on:
+      etl:
+        condition: service_completed_successfully
+  web:
+    build: ./frontend
+    ports: ['127.0.0.1:8080:80']
+    depends_on: [api]
+volumes:
+  mysql_data:

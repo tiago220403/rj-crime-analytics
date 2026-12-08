@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.20512673662097,
+            "y": 152.16693761558213
+          },
+          "nodeIndex": "Contagens",
+          "nodeLineageTag": "44ab20fc-7816-4cd4-a2e4-e472a6454002",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 171.90266636256547
+          },
+          "nodeIndex": "Indicador",
+          "nodeLineageTag": "7fd40a70-d3d1-4d48-b336-7084f294d295",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 451.43108101969591,
+            "y": 502.36318146274152
+          },
+          "nodeIndex": "Periodo",
+          "nodeLineageTag": "2d0fd212-e6ea-4312-a005-eaa653f336b8",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 550.46446979773452,
+            "y": -50
+          },
+          "nodeIndex": "RISP",
+          "nodeLineageTag": "9fbdc73d-a814-42bb-a3b3-4abe7f19fdef",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

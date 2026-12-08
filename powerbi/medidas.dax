@@ -1,0 +1,45 @@
+Total de boletins =
+CALCULATE(SUM('Contagens'[quantidade]), REMOVEFILTERS('Indicador'), 'Indicador'[codigo] = "bo")
+
+Total do indicador =
+VAR Codigo = IF(ISFILTERED('Indicador'), SELECTEDVALUE('Indicador'[codigo]), "bo")
+RETURN IF(NOT ISBLANK(Codigo), CALCULATE(SUM('Contagens'[quantidade]), KEEPFILTERS('Indicador'[codigo] = Codigo)))
+
+Indicador em análise =
+IF(ISFILTERED('Indicador'), SELECTEDVALUE('Indicador'[indicador], "Selecione um indicador"), "Boletins de ocorrência")
+
+Meses com dados =
+VAR Codigo = IF(ISFILTERED('Indicador'), SELECTEDVALUE('Indicador'[codigo]), "bo")
+RETURN IF(NOT ISBLANK(Codigo), CALCULATE(DISTINCTCOUNT('Contagens'[mes_inicio]), KEEPFILTERS('Indicador'[codigo] = Codigo)))
+
+RISP com dados =
+VAR Codigo = IF(ISFILTERED('Indicador'), SELECTEDVALUE('Indicador'[codigo]), "bo")
+RETURN IF(NOT ISBLANK(Codigo), CALCULATE(DISTINCTCOUNT('Contagens'[risp]), KEEPFILTERS('Indicador'[codigo] = Codigo)))
+
+Média mensal =
+DIVIDE([Total do indicador], [Meses com dados])
+
+Participação estadual =
+DIVIDE([Total do indicador], CALCULATE([Total do indicador], REMOVEFILTERS('RISP')))
+
+Total no mês anterior =
+VAR MesRef = SELECTEDVALUE('Periodo'[mes_inicio])
+RETURN IF(NOT ISBLANK(MesRef), CALCULATE([Total do indicador], REMOVEFILTERS('Periodo'), 'Periodo'[mes_inicio] = EDATE(MesRef, -1)))
+
+Variação mensal =
+VAR Atual = [Total do indicador]
+VAR Anterior = [Total no mês anterior]
+RETURN IF(NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), DIVIDE(Atual - Anterior, Anterior))
+
+Pico mensal =
+MAXX(VALUES('Periodo'[mes_inicio]), [Total do indicador])
+
+Volume por tipo =
+VAR Codigo = SELECTEDVALUE('Indicador'[codigo])
+RETURN IF(NOT ISBLANK(Codigo) && Codigo <> "bo", SUM('Contagens'[quantidade]))
+
+Tipos na seleção =
+COUNTROWS(FILTER(VALUES('Indicador'[codigo]), 'Indicador'[codigo] <> "bo" && NOT ISBLANK(CALCULATE([Volume por tipo]))))
+
+Total na linha =
+IF(HASONEVALUE('Indicador'[codigo]), SUM('Contagens'[quantidade]))

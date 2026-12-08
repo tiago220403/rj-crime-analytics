@@ -1,0 +1,104 @@
+{
+  "name": "RJ Crime Analytics",
+  "dataColors": [
+    "#69E5F5",
+    "#38BDF8",
+    "#2DD4BF",
+    "#A5B4FC",
+    "#F9CB7E",
+    "#F7A8C2",
+    "#90ABC4"
+  ],
+  "background": "#081522",
+  "foreground": "#EEF7FF",
+  "tableAccent": "#69E5F5",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#EEF7FF"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#CBD5E1"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 30,
+      "color": "#69E5F5"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#081522"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#102338"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspacePane": [
+          {
+            "foregroundColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": "#081522"
+              }
+            }
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "foregroundColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": "#1C3A54"
+              }
+            }
+          },
+          {
+            "$id": "Available",
+            "foregroundColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": "#102338"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m etl.load --demo --validate-only
+      - run: python -m pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start and verify the clean-clone demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          for name in MYSQL_ROOT_PASSWORD MYSQL_PASSWORD MYSQL_READ_PASSWORD; do
+            password=$(openssl rand -hex 24)
+            echo "::add-mask::$password"
+            printf '%s=%s\n' "$name" "$password" >> .env
+          done
+          demo=(docker compose -p rj-crime-demo -f compose.yaml -f compose.demo.yaml)
+          trap '"${demo[@]}" stop' EXIT
+          "${demo[@]}" up --build -d
+          curl --fail --silent --show-error --retry 15 --retry-connrefused http://127.0.0.1:8080/ >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:8080/api/health | jq -e '.status == "ok"'
+          curl --fail --silent --show-error http://127.0.0.1:8080/api/filters | jq -e '.demo == true'
+          curl --fail --silent --show-error 'http://127.0.0.1:8080/api/dashboard?year=2025&indicator=bo' \
+            | jq -e '.total == 30 and (.monthly | length) == 2 and (.regions | length) == 1'

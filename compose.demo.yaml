@@ -1,0 +1,12 @@
+services:
+  db:
+    volumes:
+      - demo_mysql_data:/var/lib/mysql
+  etl:
+    command: [python, -m, etl.load, --demo]
+    volumes: !reset []
+  api:
+    environment:
+      RJ_DEMO: "1"
+volumes:
+  demo_mysql_data:

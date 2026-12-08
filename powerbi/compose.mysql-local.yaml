@@ -1,0 +1,7 @@
+services:
+  mysql-local:
+    image: haproxy:3.2-alpine@sha256:2fc188d946d2feffa623c95713f5c3ef38063fa234a06244781f0719f8a1b01f
+    ports:
+      - '127.0.0.1:3306:3306'
+    volumes:
+      - ./powerbi/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro

@@ -1,0 +1,52 @@
+.env
+.env.*
+!.env.example
+
+# Local secrets and database backups
+/.secrets/
+/secrets/
+/backups/
+/.aws/
+/.docker/
+/.npmrc
+/frontend/.npmrc
+/.pypirc
+*.sql.bak
+*.sql.dump
+*.sql.gz.partial
+*.sql.zst.partial
+*.key
+*.pem
+*.pfx
+*.p12
+*.sql.gz
+*.sql.zst
+*.dump
+*.bak
+*.backup
+
+# Build and test output
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+*.pyc
+/.audit/
+/npm-audit.json
+/pip-audit.json
+
+# Power BI local state and exports
+*.abf
+*.pbix
+*.pbit
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Authorized local inputs. The demo creates synthetic data in memory.
+/database/original/
+/database/01_schema.sql
+/docs/original/
+/datasets/*.xls*
+/powerbi/RJ Crime Analytics.SemanticModel/model.bim
