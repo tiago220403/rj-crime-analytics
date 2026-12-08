@@ -41,13 +41,22 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          demo=(docker compose -p rj-crime-demo -f compose.yaml -f compose.demo.yaml)
+          cleanup() {
+            local status=$?
+            if (( status != 0 )); then
+              "${demo[@]}" ps --all || true
+              "${demo[@]}" logs --no-color || true
+            fi
+            "${demo[@]}" stop || true
+            exit "$status"
+          }
           for name in MYSQL_ROOT_PASSWORD MYSQL_PASSWORD MYSQL_READ_PASSWORD; do
             password=$(openssl rand -hex 24)
             echo "::add-mask::$password"
             printf '%s=%s\n' "$name" "$password" >> .env
           done
-          demo=(docker compose -p rj-crime-demo -f compose.yaml -f compose.demo.yaml)
-          trap '"${demo[@]}" stop' EXIT
+          trap cleanup EXIT
           "${demo[@]}" up --build -d
           curl --fail --silent --show-error --retry 15 --retry-connrefused http://127.0.0.1:8080/ >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:8080/api/health | jq -e '.status == "ok"'
