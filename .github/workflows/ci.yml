@@ -58,8 +58,51 @@ jobs:
           done
           trap cleanup EXIT
           "${demo[@]}" up --build -d
-          curl --fail --silent --show-error --retry 15 --retry-connrefused http://127.0.0.1:8080/ >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:8080/api/health | jq -e '.status == "ok"'
-          curl --fail --silent --show-error http://127.0.0.1:8080/api/filters | jq -e '.demo == true'
-          curl --fail --silent --show-error 'http://127.0.0.1:8080/api/dashboard?year=2025&indicator=bo' \
-            | jq -e '.total == 30 and (.monthly | length) == 2 and (.regions | length) == 1'
+
+          request() {
+            local url="http://127.0.0.1:8080$1" body status
+            printf 'GET %s\n' "$url" >&2
+            if body=$(curl --fail-with-body --silent --show-error --connect-timeout 2 --max-time 5 \
+              --write-out '%{stderr}HTTP %{http_code}, elapsed %{time_total}s\n' "$url"); then
+              printf '%s\n' "$body"
+            else
+              status=$?
+              printf 'GET %s failed (curl %d). Response body: %s\n' "$url" "$status" "$body" >&2
+              return "$status"
+            fi
+          }
+
+          check_json() {
+            local body status
+            body=$(request "$1") || return $?
+            if jq -e "$2" <<<"$body"; then
+              return 0
+            else
+              status=$?
+              printf 'GET %s failed JSON check %s. Response body: %s\n' "$1" "$2" "$body" >&2
+              return "$status"
+            fi
+          }
+
+          wait_for() {
+            local attempt status
+            for ((attempt = 1; attempt <= 15; attempt++)); do
+              printf 'Readiness attempt %d/15 for %s\n' "$attempt" "$2" >&2
+              if "$@"; then
+                return 0
+              else
+                status=$?
+              fi
+              if (( attempt < 15 )); then
+                sleep 2
+              fi
+            done
+            printf 'Readiness timed out for %s\n' "$2" >&2
+            return "$status"
+          }
+
+          wait_for request / >/dev/null
+          wait_for check_json /api/health '.status == "ok"'
+          check_json /api/filters '.demo == true'
+          check_json '/api/dashboard?year=2025&indicator=bo' \
+            '.total == 30 and (.monthly | length) == 2 and (.regions | length) == 1'
